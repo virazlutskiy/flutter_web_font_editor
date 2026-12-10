@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141628" />
+    <title>Online icon font editor — variable weight and Flutter export</title>
+    <meta
+      name="description"
+      content="Online icon font editor. Design a variable font with a wght weight axis in the browser, then export a TTF and a Flutter Dart class."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Online icon font editor — variable weight and Flutter export" />
+    <meta
+      property="og:description"
+      content="Design variable icon fonts in the browser. Set the wght axis and download a TTF plus a Flutter Dart class."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Online icon font editor — variable weight and Flutter export" />
+    <meta
+      name="twitter:description"
+      content="Design variable icon fonts in the browser. Set the wght axis and download a TTF plus a Flutter Dart class."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Icon Font Editor",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Online icon font editor. Design a variable font with a wght weight axis in the browser, then export a TTF and a Flutter Dart class.",
+        "featureList": [
+          "Browser-based icon font editor",
+          "Variable font wght weight axis",
+          "SVG and TTF import",
+          "Flutter Dart IconData export"
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Outfit:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css?v=4" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <defs>
+              <linearGradient id="petal" x1="6" y1="2" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#f4c6e6" />
+                <stop offset="0.48" stop-color="#c9b6ff" />
+                <stop offset="1" stop-color="#9aeff8" />
+              </linearGradient>
+            </defs>
+            <g fill="url(#petal)">
+              <ellipse cx="18" cy="7.5" rx="3.3" ry="5.6" />
+              <ellipse cx="18" cy="7.5" rx="3.3" ry="5.6" transform="rotate(90 18 18)" />
+              <ellipse cx="18" cy="7.5" rx="3.3" ry="5.6" transform="rotate(180 18 18)" />
+              <ellipse cx="18" cy="7.5" rx="3.3" ry="5.6" transform="rotate(270 18 18)" />
+              <circle cx="18" cy="18" r="2.7" fill="#f7f4ff" />
+            </g>
+          </svg>
+          <span class="logo-name">Icon Font</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <i class="orb o4"></i>
+          <i class="orb o1"></i>
+          <i class="orb o2"></i>
+          <i class="orb o3"></i>
+        </div>
+        <div class="wrap hero-copy">
+          <h1>
+            <span class="line">Online icon</span>
+            <span class="line">font editor</span>
+          </h1>
+          <p class="lede">
+            Design a variable icon font in the browser. Set the <abbr title="weight">wght</abbr> axis, then
+            export a TTF and a Flutter Dart class.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <section class="bar">
+            <label>Font family <input id="family" type="text" value="MyIcons" autocomplete="off" /></label>
+            <label>Dart class <input id="class-name" type="text" value="MyIcons" autocomplete="off" /></label>
+            <label>Package <input id="font-package" type="text" value="" autocomplete="off" placeholder="my_package" /></label>
+            <label>Min <input id="axis-min" class="axis" type="number" min="0.05" step="0.05" value="1" title="Minimum wght" /></label>
+            <label>Regular <input id="axis-default" class="axis" type="number" min="0.05" step="0.05" value="1.25" title="Regular wght" /></label>
+            <label>Max <input id="axis-max" class="axis" type="number" min="0.05" step="0.05" value="2" title="Maximum wght" /></label>
+            <div class="actions">
+              <button id="paste" type="button">Paste</button>
+              <button id="clear" type="button">Clear</button>
+              <button id="export" class="primary" type="button">Download zip</button>
+            </div>
+          </section>
+
+          <div class="workspace">
+            <aside class="list">
+              <div class="list-head">
+                <h2>Icons</h2>
+                <button id="browse" type="button">Add</button>
+              </div>
+              <ul id="icon-list"></ul>
+            </aside>
+            <div class="editor">
+              <div class="history">
+                <button id="undo" type="button" disabled>Undo</button>
+                <button id="redo" type="button" disabled>Redo</button>
+              </div>
+              <section id="detail" class="detail"></section>
+            </div>
+          </div>
+
+          <section class="samples">
+            <h2>Glyph preview</h2>
+            <div id="sample-row" class="sample-row"></div>
+            <p id="sample-note" class="metrics"></p>
+          </section>
+
+          <p id="status" role="status"></p>
+        </div>
+      </section>
+
+      <section class="section about" id="flutter-export">
+        <div class="wrap">
+          <h2>Variable weight, ready for Flutter</h2>
+          <div class="about-grid">
+            <article>
+              <h3>Online font editor</h3>
+              <p>Drop in SVG icons or open a TTF. Edit outlines on the em grid and preview the glyph as a real font.</p>
+            </article>
+            <article>
+              <h3>wght axis</h3>
+              <p>
+                Set a minimum, a regular weight, and a maximum. Add extra masters when one icon needs its own stroke.
+                The font interpolates between them.
+              </p>
+            </article>
+            <article>
+              <h3>Flutter export</h3>
+              <p>
+                Download a zip with the variable TTF, a Dart class of <code>IconData</code> constants, and
+                <code>config.json</code> so you can reopen the set.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <input id="file-input" type="file" hidden multiple accept=".svg,.json,.ttf,.otf,image/svg+xml,application/json,font/ttf,font/otf" />
+    <script type="module" src="js/app.js?v=29"></script>
+  </body>
+</html>
